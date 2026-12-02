@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { SkillTable } from "@/components/SkillTable";
+import { SkillChip } from "@/components/SkillChip";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Rich } from "@/components/ui/Rich";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { education } from "@/content/education";
 import { profile } from "@/content/profile";
-import { skills } from "@/content/skills";
+import { skillGroups } from "@/content/skills";
 import { PageTransition } from "@/components/motion/PageTransition";
 
 export const metadata: Metadata = {
@@ -72,8 +72,15 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="skills" className="pb-[120px]">
-        <SectionHeader id="skills" title="Skills" />
-        <SkillTable groups={skills} />
+        <SectionHeader id="skills" title="Skills" link={{ label: "all skills", href: "/skills" }} />
+        <ul className="reveal flex flex-wrap gap-2 pt-2">
+          {skillGroups
+            .slice(0, 5)
+            .flatMap((g) => g.skills.slice(0, 3))
+            .map((s) => (
+              <SkillChip key={s.name} name={s.name} icon={s.icon} />
+            ))}
+        </ul>
       </section>
     </PageTransition>
   );

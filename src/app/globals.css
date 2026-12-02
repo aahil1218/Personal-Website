@@ -187,6 +187,31 @@
 .menu-open li:nth-child(4) { animation-delay: 90ms; }
 .menu-open li:nth-child(5) { animation-delay: 120ms; }
 
+/* Skill chips: gray icon at rest, brand color on hover. Touch devices can't hover,
+   so they always show the brand color. */
+.skill-chip {
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    translate 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.skill-chip .skill-icon {
+  transition: color 200ms ease;
+}
+.skill-chip:hover {
+  border-color: #45454d;
+  background-color: #ffffff0a;
+  translate: 0 -1px;
+}
+.skill-chip:hover .skill-icon {
+  color: var(--brand);
+}
+@media (hover: none) {
+  .skill-chip .skill-icon {
+    color: var(--brand);
+  }
+}
+
 /* Nav underline that grows from the left. */
 .nav-link {
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;

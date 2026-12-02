@@ -13,5 +13,6 @@ export const siteUrl = (
 export const routes = [
   { label: "work", href: "/projects" },
   { label: "experience", href: "/experience" },
+  { label: "skills", href: "/skills" },
   { label: "about", href: "/about" },
 ] as const;
