@@ -56,7 +56,7 @@ export const projects: Project[] = [
       { value: "<6s", caption: "to results" },
       { value: "15+", caption: "industry judges" },
     ],
-    links: [],
+    links: [{ label: "github", href: "https://github.com/aahil1218/VeriText" }],
   },
   {
     slug: "career-quest",
