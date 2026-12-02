@@ -11,7 +11,7 @@ type Props = {
 
 export function SectionHeader({ title, id, meta, link }: Props) {
   return (
-    <div className="flex items-baseline justify-between border-t border-line py-[18px]">
+    <div className="reveal flex items-baseline justify-between border-t border-line py-[18px]">
       <h2 id={id} className="text-[15px] font-medium text-fg">
         {title}
       </h2>

@@ -11,7 +11,7 @@ type Props = {
 } & Omit<ComponentProps<"a">, "href">;
 
 const base =
-  "inline-flex h-[38px] items-center gap-2 rounded-[7px] px-3.5 text-[14px] font-medium whitespace-nowrap transition-colors duration-150";
+  "group inline-flex h-[38px] items-center gap-2 rounded-[7px] px-3.5 text-[14px] font-medium whitespace-nowrap transition-colors duration-150";
 const variants = {
   primary: "bg-fg text-bg hover:bg-white",
   secondary: "border border-line-strong text-fg hover:bg-white/[0.04]",
@@ -37,7 +37,11 @@ export function Button({ href, variant = "secondary", external, download, childr
       {...rest}
     >
       {children}
-      {external && <span aria-hidden>↗</span>}
+      {external && (
+        <span aria-hidden className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+          ↗
+        </span>
+      )}
     </a>
   );
 }

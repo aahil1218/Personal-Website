@@ -10,3 +10,11 @@ export const shipLog: ShipLogEntry[] = [
   { date: "2026.03", slug: "career-quest", note: "gemini app, 3s → 1s load" },
   { date: "2025.09", slug: "house-of-wisdom", note: "firebase backend, 200+ users" },
 ];
+
+// The blinking last row: what's next. Links to the contact form.
+export const shipLogNext = {
+  date: "2027.06",
+  slug: "your-team?",
+  note: "summer swe internship",
+  href: "/#contact",
+};
