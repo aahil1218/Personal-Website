@@ -62,8 +62,3 @@ export type EarlierRole = OrgMark & {
   note: string;
 };
 
-export type ShipLogEntry = {
-  date: string;
-  slug: string;
-  note: string;
-};

@@ -21,7 +21,7 @@ export const profile = {
 
   /** Home lede. Wrap phrases in **double asterisks** to brighten them. */
   lede:
-    "Informatics at the **University of Washington**, class of 2028. Lately: a real-time control room for cafés that take orders over iMessage, a RAG fact-checker for AI-written text, and React dashboards for **150+** lab users.",
+    "I'm an Informatics student at the **University of Washington**, class of 2028, based in Seattle. I've built software for a UW research lab, a tutoring platform, a student AI team and my family's school.",
 
   /** About page bio, one string per paragraph. Supports **bright** phrases. */
   bio: [
