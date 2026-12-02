@@ -66,7 +66,7 @@ Load both through the `geist` package with `next/font`, self-hosted. Use no othe
 ## 3. Layout
 
 - **Container:** max 1184px, padding 32px (20px under 860px).
-- **Header:** 64px, sticky, `--bg` at 80% opacity with backdrop blur and a 1px `--line` bottom border. Left: 28px round avatar plus "Aahil Irfan" (Geist 500). Right: mono nav `work · experience · about · resume ↗`. The current page is `--text` and the rest are `--soft`. Under 860px it becomes a `menu` button that opens a `--panel` sheet.
+- **Header:** 64px, sticky, `--bg` at 80% opacity with backdrop blur and a 1px `--line` bottom border. Left: 28px round avatar plus "Aahil Irfan" (Geist 500). Right: mono nav `home · projects · experience · skills · about · resume ↗`. The current page is `--text` and the rest are `--soft`. Under 860px it becomes a `menu` button that opens a `--panel` sheet.
 - **Section header:** a full-width 1px `--line` top rule, then a row with the title (`section`) on the left and a mono count on the right (`04 projects`). Padding 18px 0.
 - **Bento grid:** 6 columns with **no gaps**. Borders collapse: the grid draws its top and left edges, each card draws its right and bottom. Spans are 6 (featured, full width) or 3 (half). All cards are span 6 under 860px.
 - **Crosshairs:** every bento card has a `+` (`--mark`, 14px mono) on its top-left and bottom-right corners, offset to sit on the grid line. This is the site's signature, so use it only on bento cards.
