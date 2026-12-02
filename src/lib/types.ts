@@ -36,7 +36,13 @@ export type MinorProject = {
   href?: string;
 };
 
-export type Role = {
+/** An organization's logo (path under /public), or initials when there's no logo. */
+export type OrgMark = {
+  logo?: string;
+  initials?: string;
+};
+
+export type Role = OrgMark & {
   title: string;
   org: string;
   location: string;
@@ -47,7 +53,7 @@ export type Role = {
   href?: string;
 };
 
-export type EarlierRole = {
+export type EarlierRole = OrgMark & {
   date: string;
   title: string;
   org: string;

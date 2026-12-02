@@ -1,5 +1,6 @@
 export const education = {
   school: "University of Washington",
+  logo: "/logos/orgs/uw.png",
   degree: "B.S. Informatics",
   minors: "Minors in Business Administration and Applied Math",
   start: "2024.09",

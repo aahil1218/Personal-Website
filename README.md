@@ -60,11 +60,12 @@ All the text on the site lives in `src/content/`. Edit these files; you shouldn'
 | `profile.ts` | Name, headline, status line ("open to…"), bio, email and links, footer year |
 | `projects.ts` | Featured project cards (order = display order) and the "More" list |
 | `experience.ts` | Roles on the Experience page (newest first) and the "Earlier" list |
-| `skills.ts` | Skill groups and icons on the Skills page (and the preview on About) |
+| `skills.ts` | Skill groups and logos on the Skills page (and the preview on About) |
 | `education.ts` | The Education row on About |
 | `shiplog.ts` | The "ship-log" panel on Home (keep it to 5–7 rows) and its blinking last row |
 
-- **Adding a skill:** add `{ name, icon }` to a group in `skills.ts`. Use `si(siSomething)` for a [Simple Icons](https://simpleicons.org) logo, or `lucide(SomeIcon)` for a [Lucide](https://lucide.dev/icons) symbol.
+- **Adding a skill:** save its logo as `public/logos/skills/<name>.svg`, then add `{ name: "…", icon: logo("<name>") }` to a group in `skills.ts`. [devicon](https://devicon.dev) has full-color SVGs for most technologies. For a concept with no logo, use a [Lucide](https://lucide.dev/icons) symbol: `icon: lucide(SomeIcon)`. If a logo is black, change its fill to `#EDEDEF` so it shows on the dark background.
+- **Adding an organization logo:** save it in `public/logos/orgs/` (square-ish PNG or SVG), then set `logo: "/logos/orgs/<file>"` on the role in `experience.ts`. Roles without a logo show initials; set `initials` to override them.
 - **Adding a project screenshot:** put the image in `public/images/projects/`, then add an `image` entry to the project in `projects.ts` with its pixel `width`, `height` and a descriptive `alt`.
 - **Updating the resume:** replace `public/Aahil_Irfan_Resume.pdf`, keeping the same filename.
 
@@ -87,5 +88,5 @@ src/
 ├── components/   Header, Footer, ShipLog, BentoCard, TimelineRow, LogRow, SkillChip, ContactForm, motion/, ui/
 ├── content/      everything you edit to update the site
 └── lib/          types, site URL, mailto helper, skill icons
-public/           resume PDF, headshot, project screenshots
+public/           resume PDF, headshot, project screenshots, skill and organization logos
 ```

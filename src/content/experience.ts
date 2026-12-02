@@ -5,6 +5,7 @@ export const experience: Role[] = [
   {
     title: "Researcher & Web Developer",
     org: "SEAL Lab, University of Washington",
+    logo: "/logos/orgs/uw.png",
     location: "Seattle, WA",
     start: "2026.06",
     end: "2026.09",
@@ -17,6 +18,7 @@ export const experience: Role[] = [
   {
     title: "Project Manager & Lead Software Engineer",
     org: "AI Collective at the University of Washington",
+    initials: "AI",
     location: "Seattle, WA",
     start: "2026.01",
     end: "2026.03",
@@ -29,6 +31,7 @@ export const experience: Role[] = [
   {
     title: "Backend Software Engineer Intern",
     org: "The House of Wisdom",
+    logo: "/logos/orgs/houseofwisdom.png",
     location: "Bothell, WA",
     start: "2025.06",
     end: "2025.09",
@@ -40,6 +43,7 @@ export const experience: Role[] = [
   {
     title: "Web Developer & Digital Marketing Lead",
     org: "Fun and Study Learning Center",
+    initials: "F&S",
     location: "Redmond, WA",
     start: "2024.09",
     end: "now",
@@ -57,24 +61,28 @@ export const earlierRoles: EarlierRole[] = [
     date: "2024.09",
     title: "STEM Facilitator Intern",
     org: "Odyssey STEM Institute",
+    logo: "/logos/orgs/odyssey.png",
     note: "Taught hands-on robotics with VEX GO and IQ kits to ~60 elementary students a day.",
   },
   {
     date: "2023.07",
     title: "Software Engineer Intern",
     org: "Quadrant Technologies / Microsoft Mentorship",
+    logo: "/logos/orgs/quadrant.png",
     note: "Six-week internship working with Azure DevOps, SQL databases and Power BI.",
   },
   {
     date: "2022.10",
     title: "Intern",
     org: "ACE Mentor Program of America",
+    logo: "/logos/orgs/ace.png",
     note: "Mentorship program in architecture, construction and engineering.",
   },
   {
     date: "2021.06",
     title: "Outreach Intern",
     org: "Muslim Community Resource Center",
+    initials: "MCRC",
     note: "Remote community outreach internship.",
   },
 ];

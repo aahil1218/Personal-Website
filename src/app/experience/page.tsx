@@ -27,7 +27,12 @@ export default function ExperiencePage() {
         <SectionHeader id="earlier" title="Earlier" meta="2021 – 2025" />
         <LogList
           label="Earlier roles"
-          rows={earlierRoles.map((r) => ({ date: r.date, name: `${r.title}, ${r.org}`, note: r.note }))}
+          rows={earlierRoles.map((r) => ({
+            date: r.date,
+            name: `${r.title}, ${r.org}`,
+            note: r.note,
+            mark: { org: r.org, logo: r.logo, initials: r.initials },
+          }))}
         />
       </section>
 
