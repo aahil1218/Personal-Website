@@ -24,7 +24,7 @@ export function LogList({ rows, label }: { rows: Row[]; label: string }) {
         );
         const cls = "grid grid-cols-[64px_1fr_16px] items-baseline gap-3 py-4 md:grid-cols-[200px_1fr_16px] md:gap-8";
         return (
-          <li key={r.name} className="border-b border-line">
+          <li key={r.name} className="reveal border-b border-line">
             {r.href ? (
               <a href={r.href} target="_blank" rel="noopener noreferrer" className={`group ${cls} transition-colors hover:bg-white/[0.016]`}>
                 {inner}

@@ -12,7 +12,7 @@ export function ScreenshotFrame({ image, sizes, preload }: { image: Screenshot; 
         sizes={sizes}
         quality={90}
         preload={preload}
-        className="h-auto w-full opacity-[0.94]"
+        className="h-auto w-full opacity-[0.94] transition-[transform,opacity] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.025] group-hover:opacity-100"
       />
     </div>
   );

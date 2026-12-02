@@ -21,6 +21,7 @@ export function Header() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const linkCls = (href: string) =>
     `transition-colors hover:text-fg ${isActive(href) ? "text-fg" : "text-soft"}`;
+  const navCls = (href: string) => `nav-link ${linkCls(href)}`;
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
@@ -32,11 +33,11 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden items-center gap-[26px] font-mono text-[13px] md:flex">
           {routes.map((r) => (
-            <Link key={r.href} href={r.href} className={linkCls(r.href)} aria-current={isActive(r.href) ? "page" : undefined}>
+            <Link key={r.href} href={r.href} className={navCls(r.href)} aria-current={isActive(r.href) ? "page" : undefined}>
               {r.label}
             </Link>
           ))}
-          <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="text-soft transition-colors hover:text-fg">
+          <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="nav-link text-soft hover:text-fg">
             resume ↗
           </a>
         </nav>
@@ -53,7 +54,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="border-t border-line bg-panel md:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="menu-open border-t border-line bg-panel md:hidden">
           <ul className="mx-auto flex max-w-site flex-col px-5 py-2 font-mono text-[15px]">
             {[{ label: "home", href: "/" }, ...routes].map((r) => (
               <li key={r.href} className="border-b border-line last:border-b-0">

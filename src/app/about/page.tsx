@@ -8,6 +8,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { education } from "@/content/education";
 import { profile } from "@/content/profile";
 import { skills } from "@/content/skills";
+import { PageTransition } from "@/components/motion/PageTransition";
 
 export const metadata: Metadata = {
   title: "About",
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
+    <PageTransition>
       <PageHeader lead="About:" rest=" software engineer, UW Informatics '28, based in Seattle." />
 
       <section aria-label="Bio" className="grid gap-10 pb-[120px] md:grid-cols-[1fr_320px] md:gap-16">
@@ -74,6 +75,6 @@ export default function AboutPage() {
         <SectionHeader id="skills" title="Skills" />
         <SkillTable groups={skills} />
       </section>
-    </>
+    </PageTransition>
   );
 }

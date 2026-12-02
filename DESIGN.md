@@ -100,13 +100,27 @@ Load both through the `geist` package with `next/font`, self-hosted. Use no othe
 
 ## 6. Motion
 
-- Hover transitions: 150ms on color, background, border and transform.
-- On first load only: the status chip, lede, buttons and ship log fade in and rise 8px over 300ms `cubic-bezier(.2,.7,.2,1)` (class `rise`, delay via `--delay`). Ship log rows stagger by 40ms.
+Motion should feel like a well-built tool: quick, purposeful, never in the way. Every effect below is turned off by `prefers-reduced-motion: reduce`, which leaves instant state changes and final values.
+
+| Effect | Where | Spec |
+|---|---|---|
+| **Load-in** | Home hero (status chip, lede, buttons, ship log) | Fade plus 8px rise, 300ms `cubic-bezier(.2,.7,.2,1)`. Class `rise`, delay via `--delay`. Ship log rows stagger by 40ms. |
+| **Page transition** | Content of every page (`<PageTransition>`) | React `<ViewTransition>`: old page fades and lifts 10px (160ms), new page fades in rising 14px (320ms, 80ms delay). The header and footer stay put. |
+| **Scroll reveal** | Section headers, bento cards, timeline rows, log rows, skill rows | Pure-CSS scroll-driven animation (class `reveal`): fade plus 28px rise over the first 55% of the element entering the viewport. Browsers without support just show the content. |
+| **Spotlight** | Bento cards (`<SpotlightGrid>`) | A 460px radial light (`#FFFFFF17`) follows the mouse inside the hovered card. Mouse only. |
+| **Crosshair spin** | Bento card `+` marks | On card hover: rotate 180°, scale 1.6, turn `--text`. 300ms. |
+| **Screenshot zoom** | Screenshot frames in cards | On card hover: scale 1.025 and full opacity, 500ms. |
+| **Count-up** | Stat numbers (`<CountUp>`) | The first time a stat scrolls into view, its single number counts from 0 over 1.1s (ease-out cubic). Values with two numbers ("3s → 1s") and stats visible on load don't animate. The server always renders the final value. |
+| **Caret** | Last ship log row ("your-team?") | Green block caret blinking at 1.1s, `steps(1)`. The row links to the contact form. |
+| **Status pulse** | Status chip dot, current-role dot | Ring opacity 0.13 → 0.3 every 2.4s. |
+| **Nav underline** | Header links | 1px underline grows from the left on hover (250ms). It stays on the current page. |
+| **Arrow nudge** | ↗ on cards, rows, external buttons | Moves 2px up and right on hover, 150ms. |
+| **Mobile menu** | Menu sheet | Fades down 6px (200ms); links rise in with 30ms stagger. |
+
+Rules:
 - **Headlines are never animated.** They're the largest element on each page, and starting them at opacity 0 delays Largest Contentful Paint.
-- No scroll-triggered reveals: content below the fold is simply there.
-- The status dot's ring pulses (ring opacity 0.13 → 0.3) every 2.4s.
-- `prefers-reduced-motion: reduce` disables everything except instant state changes.
-- No parallax, typing effects, cursor trails or scroll-jacking.
+- Animate only `opacity`, `transform`/`translate` and `background-size`, so nothing shifts the layout.
+- No parallax, typing effects, cursor trails, scroll-jacking or looping decoration beyond the caret and status pulse.
 
 ## 7. Content & voice
 

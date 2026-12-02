@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { earlierRoles, experience } from "@/content/experience";
 import { profile } from "@/content/profile";
+import { PageTransition } from "@/components/motion/PageTransition";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ExperiencePage() {
   return (
-    <>
+    <PageTransition>
       <PageHeader lead="Experience:" rest=" research, internships, and the website I run for my family's school." />
 
       <section aria-labelledby="roles" className="pb-[120px]">
@@ -36,6 +37,6 @@ export default function ExperiencePage() {
         </Button>
         <span className="font-mono text-[12px] text-dim">pdf, updated nov 2026</span>
       </div>
-    </>
+    </PageTransition>
   );
 }

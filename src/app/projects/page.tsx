@@ -4,6 +4,7 @@ import { LogList } from "@/components/LogRow";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { moreProjects, projects } from "@/content/projects";
+import { PageTransition } from "@/components/motion/PageTransition";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <>
+    <PageTransition>
       <PageHeader lead="Projects:" rest=" things I've shipped, mostly with a team and against a deadline." />
 
       <section aria-labelledby="featured" className="pb-[120px]">
@@ -24,6 +25,6 @@ export default function ProjectsPage() {
         <SectionHeader id="more" title="More" meta={`${String(moreProjects.length).padStart(2, "0")} projects`} />
         <LogList label="More projects" rows={moreProjects} />
       </section>
-    </>
+    </PageTransition>
   );
 }

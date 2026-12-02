@@ -9,13 +9,14 @@ import { StatusChip } from "@/components/ui/StatusChip";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
-import { shipLog } from "@/content/shiplog";
+import { shipLog, shipLogNext } from "@/content/shiplog";
+import { PageTransition } from "@/components/motion/PageTransition";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
 
 export default function Home() {
   return (
-    <>
+    <PageTransition>
       <section className="grid items-start gap-10 pt-14 pb-16 md:grid-cols-[1.15fr_1fr] md:gap-14 md:pt-[88px] md:pb-24">
         <div>
           <div className="rise">
@@ -37,7 +38,7 @@ export default function Home() {
             </Button>
           </div>
         </div>
-        <ShipLog entries={shipLog} location={profile.location} />
+        <ShipLog entries={shipLog} location={profile.location} next={shipLogNext} />
       </section>
 
       <section aria-labelledby="work" className="pb-[120px]">
@@ -76,6 +77,6 @@ export default function Home() {
           <ContactForm to={profile.email} />
         </div>
       </section>
-    </>
+    </PageTransition>
   );
 }

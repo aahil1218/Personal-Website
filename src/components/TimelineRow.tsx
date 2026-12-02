@@ -2,7 +2,7 @@ import type { Role } from "@/lib/types";
 
 export function TimelineRow({ role }: { role: Role }) {
   return (
-    <li className="grid gap-3 border-b border-line py-7 md:grid-cols-[200px_1fr] md:gap-8">
+    <li className="reveal grid gap-3 border-b border-line py-7 md:grid-cols-[200px_1fr] md:gap-8">
       <p className="flex items-center gap-2 self-start font-mono text-[12px] text-dim tabular md:pt-[7px]">
         {role.current && (
           <>

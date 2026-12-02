@@ -1,6 +1,7 @@
 import type { Project } from "@/lib/types";
 import { ScreenshotFrame } from "./ScreenshotFrame";
 import { StatRow } from "./StatRow";
+import { SpotlightGrid } from "./motion/SpotlightGrid";
 
 type Props = {
   project: Project;
@@ -68,10 +69,12 @@ export function BentoCard({ project, index, wide, preloadImage }: Props) {
 
   return (
     <article
-      className={`crosshair group relative flex flex-col gap-3.5 border-r border-b border-line p-(--pad) transition-colors duration-150 [--pad:22px] md:[--pad:28px] ${
-        primary ? "hover:bg-white/[0.016]" : ""
-      } ${wide ? "col-span-6" : "col-span-6 md:col-span-3"}`}
+      data-spotlight
+      className={`crosshair group reveal relative flex flex-col gap-3.5 border-r border-b border-line p-(--pad) [--pad:22px] md:[--pad:28px] ${
+        wide ? "col-span-6" : "col-span-6 md:col-span-3"
+      }`}
     >
+      <span aria-hidden className="spotlight pointer-events-none absolute inset-0" />
       {split ? (
         <div className="grid items-center gap-8 md:grid-cols-[1fr_1.35fr]">
           <div className="flex flex-col gap-3.5">
@@ -99,10 +102,10 @@ export function BentoCard({ project, index, wide, preloadImage }: Props) {
 /** Gapless 6-column grid. First and last cards span the full row. */
 export function Bento({ projects, preloadFirst }: { projects: Project[]; preloadFirst?: boolean }) {
   return (
-    <div className="grid grid-cols-6 border-t border-l border-line">
+    <SpotlightGrid className="grid grid-cols-6 border-t border-l border-line">
       {projects.map((p, i) => (
         <BentoCard key={p.slug} project={p} index={i} wide={i === 0 || i === projects.length - 1} preloadImage={preloadFirst && i === 0} />
       ))}
-    </div>
+    </SpotlightGrid>
   );
 }
