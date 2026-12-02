@@ -18,6 +18,7 @@ Changes for the dark theme: black fills in `anthropic`, `cursor`, `openai`, `ver
 | `quadrant.png` | quadranttechnologies.com site icon |
 | `ace.png` | acementor.org site icon |
 | `houseofwisdom.png`, `odyssey.png` | Organization logos as published on the web |
+| `maps.png` | Muslim Association of Puget Sound (MAPS) logo, provided by Aahil; cropped to the emblem |
 
 The MIT License text, as it applies to devicon and LobeHub Icons:
 

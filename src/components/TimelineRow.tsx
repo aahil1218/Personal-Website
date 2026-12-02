@@ -14,7 +14,7 @@ export function TimelineRow({ role }: { role: Role }) {
         {role.start} → {role.end}
       </p>
       <div className="grid grid-cols-[44px_1fr] gap-x-4">
-        <OrgLogo org={role.org} logo={role.logo} initials={role.initials} />
+        <OrgLogo org={role.org} logo={role.logo} initials={role.initials} darkTile={role.darkTile} />
         <div>
           <h3 className="text-[20px] leading-tight font-medium tracking-[-0.02em] text-fg md:text-[22px]">{role.title}</h3>
           <p className="mt-1.5 font-mono text-[12.5px] text-soft">

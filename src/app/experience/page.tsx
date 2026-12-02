@@ -31,7 +31,7 @@ export default function ExperiencePage() {
             date: r.date,
             name: `${r.title}, ${r.org}`,
             note: r.note,
-            mark: { org: r.org, logo: r.logo, initials: r.initials },
+            mark: { org: r.org, logo: r.logo, initials: r.initials, darkTile: r.darkTile },
           }))}
         />
       </section>

@@ -6,6 +6,8 @@ type Props = {
   logo?: string;
   /** Override the automatic initials, e.g. "AI". */
   initials?: string;
+  /** For white/light logos: use a dark tile instead of the white one. */
+  darkTile?: boolean;
   size?: "md" | "sm";
 };
 
@@ -22,7 +24,7 @@ const initialsOf = (org: string) =>
  * Square organization mark. Logos sit on a white tile, so logos made for light
  * backgrounds stay legible on the dark theme, as LinkedIn does.
  */
-export function OrgLogo({ org, logo, initials, size = "md" }: Props) {
+export function OrgLogo({ org, logo, initials, darkTile, size = "md" }: Props) {
   const box = size === "md" ? "size-11 rounded-[9px] p-1.5" : "size-8 rounded-[7px] p-1";
   if (!logo) {
     return (
@@ -37,7 +39,7 @@ export function OrgLogo({ org, logo, initials, size = "md" }: Props) {
     );
   }
   return (
-    <span className={`${box} flex shrink-0 items-center justify-center bg-white`}>
+    <span className={`${box} flex shrink-0 items-center justify-center ${darkTile ? "border border-line-strong bg-panel" : "bg-white"}`}>
       <Image
         src={logo}
         alt={`${org} logo`}

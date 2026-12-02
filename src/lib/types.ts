@@ -40,6 +40,8 @@ export type MinorProject = {
 export type OrgMark = {
   logo?: string;
   initials?: string;
+  /** The logo is white/light, so show it on a dark tile instead of the default white one. */
+  darkTile?: boolean;
 };
 
 export type Role = OrgMark & {

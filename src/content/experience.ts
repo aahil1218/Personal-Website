@@ -81,8 +81,9 @@ export const earlierRoles: EarlierRole[] = [
   {
     date: "2021.06",
     title: "Outreach Intern",
-    org: "Muslim Community Resource Center",
-    initials: "MCRC",
+    org: "Muslim Community Resource Center (MAPS-MCRC)",
+    logo: "/logos/orgs/maps.png",
+    darkTile: true,
     note: "Remote community outreach internship.",
   },
 ];

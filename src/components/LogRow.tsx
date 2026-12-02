@@ -6,7 +6,7 @@ type Row = {
   note: string;
   href?: string;
   /** Show an organization logo (or initials) before the name. */
-  mark?: { org: string; logo?: string; initials?: string };
+  mark?: { org: string; logo?: string; initials?: string; darkTile?: boolean };
 };
 
 /** Compact bordered rows for smaller projects and earlier roles. */
