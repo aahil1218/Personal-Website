@@ -56,13 +56,13 @@ export function Header() {
       {open && (
         <nav id="mobile-menu" aria-label="Main" className="menu-open border-t border-line bg-panel md:hidden">
           <ul className="mx-auto flex max-w-site flex-col px-5 py-2 font-mono text-[15px]">
-            {[{ label: "home", href: "/" }, ...routes].map((r) => (
+            {routes.map((r) => (
               <li key={r.href} className="border-b border-line last:border-b-0">
                 <Link
                   href={r.href}
                   onClick={() => setOpen(false)}
-                  className={`block py-3.5 ${r.href === "/" ? (pathname === "/" ? "text-fg" : "text-soft") : linkCls(r.href)}`}
-                  aria-current={(r.href === "/" ? pathname === "/" : isActive(r.href)) ? "page" : undefined}
+                  className={`block py-3.5 ${linkCls(r.href)}`}
+                  aria-current={isActive(r.href) ? "page" : undefined}
                 >
                   {r.label}
                 </Link>

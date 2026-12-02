@@ -11,7 +11,8 @@ export const siteUrl = (
 ).replace(/\/$/, "");
 
 export const routes = [
-  { label: "work", href: "/projects" },
+  { label: "home", href: "/" },
+  { label: "projects", href: "/projects" },
   { label: "experience", href: "/experience" },
   { label: "skills", href: "/skills" },
   { label: "about", href: "/about" },
