@@ -2,7 +2,7 @@
 
 **Direction: Modern Tech / Builder.** It's a dark site with thin borders, small code-font details, and real screenshots of real work. It should read like the changelog of someone who ships, not a template.
 
-The visual source of truth is direction 2 in `preview/index.html`. This file writes down its rules. If a page needs something not covered here, add the rule here first, then build it.
+This direction was picked from a three-way preview (since removed). This file is now the source of truth. If a page needs something not covered here, add the rule here first, then build it.
 
 Audience: recruiters and hiring managers for **Software Engineer** roles. Within 10 seconds on Home they should know: software engineer, UW Informatics '28, what was shipped recently, and how to get in touch.
 
@@ -10,7 +10,7 @@ Audience: recruiters and hiring managers for **Software Engineer** roles. Within
 
 ## 1. Color
 
-Dark only for v1. All values are CSS variables in `src/app/globals.css`, exposed to Tailwind through `@theme`. Never hard-code a hex value in a component.
+Dark only for v1. All values live in `@theme` in `src/app/globals.css`, so Tailwind generates classes for them: `bg-bg`, `bg-panel`, `border-line`, `border-line-strong`, `text-fg` (the `--text` token below), `text-soft`, `text-dim`, `text-ok`, `text-date`. Never hard-code a hex value in a component.
 
 | Token | Hex | Use |
 |---|---|---|
@@ -101,7 +101,9 @@ Load both through the `geist` package with `next/font`, self-hosted. Use no othe
 ## 6. Motion
 
 - Hover transitions: 150ms on color, background, border and transform.
-- Section entry: fade plus 8px rise over 300ms `cubic-bezier(.2,.7,.2,1)`, once. Ship log rows stagger by 40ms on first load.
+- On first load only: the status chip, lede, buttons and ship log fade in and rise 8px over 300ms `cubic-bezier(.2,.7,.2,1)` (class `rise`, delay via `--delay`). Ship log rows stagger by 40ms.
+- **Headlines are never animated.** They're the largest element on each page, and starting them at opacity 0 delays Largest Contentful Paint.
+- No scroll-triggered reveals: content below the fold is simply there.
 - The status dot's ring pulses (ring opacity 0.13 → 0.3) every 2.4s.
 - `prefers-reduced-motion: reduce` disables everything except instant state changes.
 - No parallax, typing effects, cursor trails or scroll-jacking.
@@ -119,4 +121,4 @@ Load both through the `geist` package with `next/font`, self-hosted. Use no othe
 - Focus: 2px `--text` outline with 2px offset on every interactive element. Never remove outlines.
 - Each bento card is a single `<a>` with an accessible name (its title). The decorative `+` marks are CSS pseudo-elements.
 - Images have descriptive alt text. The header avatar uses `alt=""` because the name sits next to it.
-- Every page is statically generated. Lighthouse ≥ 95 on all four categories. Per-page metadata, an Open Graph image, `sitemap.xml` and `robots.txt`.
+- Every page is statically generated. Target: Lighthouse ≥ 95 on all four categories. Per-page metadata, an Open Graph image (`src/app/opengraph-image.tsx`), `sitemap.xml` and `robots.txt`.
