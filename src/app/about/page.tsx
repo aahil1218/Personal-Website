@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { OrgLogo } from "@/components/OrgLogo";
 import { SkillChip } from "@/components/SkillChip";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -59,14 +60,17 @@ export default function AboutPage() {
           <p className="font-mono text-[12px] text-dim tabular md:pt-[7px]">
             {education.start} → {education.end}
           </p>
-          <div>
-            <h3 className="text-[20px] leading-tight font-medium tracking-[-0.02em] text-fg md:text-[22px]">
-              {education.degree}, {education.school}
-            </h3>
-            <p className="mt-1.5 font-mono text-[12.5px] text-soft">
-              {education.minors.toLowerCase()} · {education.details.join(" · ").toLowerCase()}
-            </p>
-            <p className="mt-4 font-mono text-[12px] leading-relaxed text-dim">{education.coursework.join(" / ")}</p>
+          <div className="grid grid-cols-[44px_1fr] gap-x-4">
+            <OrgLogo org={education.school} logo={education.logo} />
+            <div>
+              <h3 className="text-[20px] leading-tight font-medium tracking-[-0.02em] text-fg md:text-[22px]">
+                {education.degree}, {education.school}
+              </h3>
+              <p className="mt-1.5 font-mono text-[12.5px] text-soft">
+                {education.minors.toLowerCase()} · {education.details.join(" · ").toLowerCase()}
+              </p>
+              <p className="mt-4 font-mono text-[12px] leading-relaxed text-dim">{education.coursework.join(" / ")}</p>
+            </div>
           </div>
         </div>
       </section>

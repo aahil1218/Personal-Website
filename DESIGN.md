@@ -26,7 +26,8 @@ Dark only for v1. All values live in `@theme` in `src/app/globals.css`, so Tailw
 | `--date` | `#C9A25A` | Dates in the ship log, and only there |
 
 ### Rules
-- **Hierarchy comes from contrast between text tones, not from color.** The page is effectively grayscale. The only colors are green (status) and amber (ship log dates). Don't add a brand color.
+- **Hierarchy comes from contrast between text tones, not from color.** The interface is effectively grayscale. The only UI colors are green (status) and amber (ship log dates). Don't add a brand color.
+- **Exception: real logos.** Skill logos and organization logos always show in their own colors; they're content, not UI. Logos that are black are recolored to `--text` so they read on the dark background. Organization logos sit on a white tile (see OrgLogo).
 - Emphasis inside body copy is `--text` on a `--soft` paragraph, as in "class of 2028 … for **150+** lab users". Use it for names and numbers, never for whole sentences.
 - No gradients, no glow, no glass or blur effects except the sticky header. The only shadow is the status dot's 3px `#3DD68C22` ring.
 - Background texture: vertical 1px `#FFFFFF05` lines every 120px across the whole page. It should be barely visible.
@@ -83,9 +84,10 @@ Load both through the `geist` package with `next/font`, self-hosted. Use no othe
 | **BentoCard** | Kicker (`01  DUBHACKS 2026  FRONTEND OWNER`), title with a `↗` on the far right, description in `--soft`, optional screenshot frame, optional StatRow, and the stack line pinned to the bottom. The whole card is one link. On hover: `#FFFFFF04` background, and the arrow moves 2px up and right and turns `--text`. Featured cards (span 6) split text and screenshot 1fr / 1.35fr. |
 | **ScreenshotFrame** | 1px `--line-strong` border, 8px radius, `#111` background, image at 94% opacity. Rendered with `next/image` and real alt text. Use real screenshots only; never mockups or stock images. |
 | **StatRow** | A 3-column strip inside a card. It has a `--line` top border and dividers, and bleeds to the card edges. Each cell has a `stat` number in `--text` and a mono caption in `--dim`. Numbers must come from the resume. |
+| **OrgLogo** | Square organization mark: 44px (`md`, timeline and education) or 32px (`sm`, Earlier list). With a logo: white tile, 9px/7px radius, logo `object-contain` inside 6px/4px padding. White or light logos (`darkTile`) use a `--panel` tile with a `--line-strong` border instead. Without a logo: the same dark tile with initials in mono `--soft` (e.g. `AI`, `F&S`). Logos live in `public/logos/orgs/`. |
 | **TimelineRow** (Experience) | A bento-style bordered row. Left column (200px): mono dates `2026.06 → 2026.09` in `--dim`, plus an `--ok` dot if the role is current. Right column: role (`card`), `org · location` in mono `--soft`, 2–4 bullets in `body`. One column on mobile. |
 | **LogRow** (smaller projects, Earlier roles) | Same grid as a ShipLog row, but full width inside a bordered list: date, name in `--text`, one-line note in `--soft`, optional `↗`. |
-| **SkillTable** | Rows separated by `--line`. Left: the group name in mono `--dim` (`languages`). Right: items in `--soft`, separated by ` / `. |
+| **SkillChip** | 7px radius, 1px `--line-strong` border, `#FFFFFF05` fill, 7px 12px padding. An 18px full-color logo (from `public/logos/skills/`) or, for concepts with no logo, an 18px Lucide symbol in `--soft`, followed by the name in Geist 14px `--text`. Hover: border brightens, fill to `#FFFFFF0A`, lifts 1px. |
 | **ContactForm** | A `--panel` box. Mono labels (`name`, `email`, `message`) above `--bg` inputs with a 1px `--line-strong` border, 7px radius and a 2px `--text` focus outline. Submit is a primary **Send ↗** button that opens `mailto:aahilirfan1218@gmail.com` with the subject and body filled in. Below it: the address in mono with a **copy** button (`copied ✓` for 2s). No backend. |
 
 ## 5. Pages
@@ -95,7 +97,8 @@ Load both through the `geist` package with `next/font`, self-hosted. Use no othe
 | `/` | Header → **Hero**: StatusChip, two-tone headline, lede, buttons (View work · Get in touch · Resume ↗), ShipLog on the right (stacks below under 860px) → **Selected work**: bento of 4 (Back of House at span 6, CampusSignal and VeriText at span 3, CareerQuest at span 6) → **Experience**: first 3 TimelineRows plus "all experience →" → **Contact**: one-line pitch plus ContactForm → Footer |
 | `/projects` | Two-tone title ("**Projects**: things I've shipped, mostly against a deadline.") → full bento → "More" LogRow list (Reflectly, FactAI, Minecraft Biome Explorer) |
 | `/experience` | Title → TimelineRows (SEAL Lab, AI Collective, The House of Wisdom, Fun & Study) → "Earlier" LogRows (Odyssey STEM, Quadrant / Microsoft, ACE Mentor Program, MCRC) → resume button |
-| `/about` | Title → two columns: bio (2–3 short paragraphs, first person) and a 320px headshot in a ScreenshotFrame → **Education** row (UW · B.S. Informatics · 2028 · GPA 3.8 · Dean's List 2024–26, coursework as a stack line) → **Skills** SkillTable → Contact link |
+| `/about` | Title → two columns: bio (2–3 short paragraphs, first person) and a 320px headshot in a ScreenshotFrame → **Education** row (UW · B.S. Informatics · 2028 · GPA 3.8 · Dean's List 2024–26, coursework as a stack line) → **Skills** preview: 15 SkillChips plus "all skills →" |
+| `/skills` | Two-tone title → **Toolkit** section header (`58 skills · 07 areas`) → bento of skill groups (span 3 each; an odd last group spans 6), each with kicker, title, one-line blurb and SkillChips → buttons to Projects and Experience |
 | Footer (all pages) | A `--line` top rule, then a row: `© 2026 Aahil Irfan` · `email / linkedin / github / resume` in mono · `built with next.js, hosted on vercel`. |
 
 ## 6. Motion
